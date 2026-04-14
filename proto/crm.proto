@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package crm;
+
+// ─── Auth ───────────────────────────────────────────────────────────────────
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  bool   success = 1;
+  string token   = 2;
+  string message = 3;
+  string agent   = 4;
+}
+
+// ─── Customer ────────────────────────────────────────────────────────────────
+
+message PhoneRequest {
+  string phone = 1;
+}
+
+message Customer {
+  string id       = 1;
+  string name     = 2;
+  string phone    = 3;
+  string email    = 4;
+  string plan     = 5;
+  string status   = 6;
+  string joined   = 7;
+}
+
+message CustomerResponse {
+  bool     found    = 1;
+  Customer customer = 2;
+  string   message  = 3;
+}
+
+// ─── Call Log ────────────────────────────────────────────────────────────────
+
+message CallLogRequest {
+  string phone    = 1;
+  string agent    = 2;
+  string duration = 3;
+  string notes    = 4;
+  string outcome  = 5;
+}
+
+message CallLogResponse {
+  bool   success = 1;
+  string id      = 2;
+  string message = 3;
+}
+
+// ─── Ticket ──────────────────────────────────────────────────────────────────
+
+message TicketRequest {
+  string phone       = 1;
+  string subject     = 2;
+  string description = 3;
+  string priority    = 4;
+  string agent       = 5;
+}
+
+message TicketResponse {
+  bool   success   = 1;
+  string ticket_id = 2;
+  string message   = 3;
+}
+
+// ─── Call History ─────────────────────────────────────────────────────────────
+
+message CallRecord {
+  string id        = 1;
+  string phone     = 2;
+  string agent     = 3;
+  string duration  = 4;
+  string notes     = 5;
+  string outcome   = 6;
+  string timestamp = 7;
+}
+
+message CallHistoryResponse {
+  repeated CallRecord records = 1;
+  int32               total   = 2;
+}
+
+// ─── Service ─────────────────────────────────────────────────────────────────
+
+service CRMService {
+  rpc Login          (LoginRequest)   returns (LoginResponse);
+  rpc GetCustomer    (PhoneRequest)   returns (CustomerResponse);
+  rpc AddCallLog     (CallLogRequest) returns (CallLogResponse);
+  rpc CreateTicket   (TicketRequest)  returns (TicketResponse);
+  rpc GetCallHistory (PhoneRequest)   returns (CallHistoryResponse);
+}
